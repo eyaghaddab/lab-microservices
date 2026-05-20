@@ -1,0 +1,16 @@
+{
+  "name": "resultat-service",
+  "version": "1.0.0",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.9.0",
+    "@grpc/proto-loader": "^0.7.0",
+    "kafkajs": "^2.2.0",
+    "lokijs": "^1.5.12",
+    "rxdb": "^14.0.0",
+    "uuid": "^9.0.0"
+  }
+}

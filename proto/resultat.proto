@@ -1,0 +1,40 @@
+syntax = "proto3";
+package resultat;
+
+service ResultatService {
+  rpc SaveResultat (SaveResultatRequest) returns (ResultatResponse);
+  rpc GetResultat (GetResultatRequest) returns (ResultatResponse);
+  rpc GetResultatsByPatient (PatientIdRequest) returns (ResultatListResponse);
+}
+
+message Mesure {
+  string nom = 1;
+  string valeur = 2;
+  string unite = 3;
+  string norme = 4;
+}
+
+message SaveResultatRequest {
+  string analyseId = 1;
+  string patientId = 2;
+  string type = 3;
+  repeated Mesure mesures = 4;
+  string interpretation = 5;
+  bool alerte = 6;
+}
+
+message GetResultatRequest { string id = 1; }
+message PatientIdRequest { string patientId = 1; }
+
+message ResultatResponse {
+  string id = 1;
+  string analyseId = 2;
+  string patientId = 3;
+  string type = 4;
+  repeated Mesure mesures = 5;
+  string interpretation = 6;
+  bool alerte = 7;
+  string createdAt = 8;
+}
+
+message ResultatListResponse { repeated ResultatResponse resultats = 1; }

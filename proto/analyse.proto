@@ -1,0 +1,34 @@
+syntax = "proto3";
+package analyse;
+
+service AnalyseService {
+  rpc CreateAnalyse (CreateAnalyseRequest) returns (AnalyseResponse);
+  rpc GetAnalyse (GetAnalyseRequest) returns (AnalyseResponse);
+  rpc ListAnalysesByPatient (PatientIdRequest) returns (AnalyseListResponse);
+  rpc UpdateStatut (UpdateStatutRequest) returns (AnalyseResponse);
+}
+
+message CreateAnalyseRequest {
+  string patientId = 1;
+  string type = 2;
+  string notes = 3;
+}
+
+message UpdateStatutRequest {
+  string id = 1;
+  string statut = 2;
+}
+
+message GetAnalyseRequest { string id = 1; }
+message PatientIdRequest { string patientId = 1; }
+
+message AnalyseResponse {
+  string id = 1;
+  string patientId = 2;
+  string type = 3;
+  string statut = 4;
+  string notes = 5;
+  string createdAt = 6;
+}
+
+message AnalyseListResponse { repeated AnalyseResponse analyses = 1; }
